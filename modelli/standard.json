@@ -1,0 +1,9 @@
+{
+  "progetto": "Sessione",
+  "tracce": [
+    { "nome": "Voce" },
+    { "nome": "Chitarra" },
+    { "nome": "Synth",    "ingresso": "Tastiere", "plugin": [ "Essenza Synth" ] },
+    { "nome": "Batteria", "ingresso": "Tastiere", "plugin": [ "Essenza Batteria" ] }
+  ]
+}

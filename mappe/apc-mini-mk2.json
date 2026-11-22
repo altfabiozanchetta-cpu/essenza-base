@@ -1,0 +1,700 @@
+{
+  "dispositivo": "APC mini mk2",
+  "tastiera": false,
+  "avvio": {
+    "disegno": [
+      "..XXXX..",
+      ".X....X.",
+      "X.X..X.X",
+      "X......X",
+      "X.X..X.X",
+      "X..XX..X",
+      ".X....X.",
+      "..XXXX.."
+    ],
+    "secondi": 15,
+    "canale": 7,
+    "colore": 13,
+    "colore_problema": 5
+  },
+  "regole": [
+    {
+      "tipo": "nota",
+      "numero": 0,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 1,
+        "muto": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 8,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 1,
+        "solo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 16,
+      "comando": "traccia_seleziona",
+      "argomenti": {
+        "traccia": 1
+      }
+    },
+    {
+      "tipo": "cc",
+      "numero": 48,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 1,
+        "volume": "$valore"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 1,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 2,
+        "muto": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 9,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 2,
+        "solo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 17,
+      "comando": "traccia_seleziona",
+      "argomenti": {
+        "traccia": 2
+      }
+    },
+    {
+      "tipo": "cc",
+      "numero": 49,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 2,
+        "volume": "$valore"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 2,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 3,
+        "muto": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 10,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 3,
+        "solo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 18,
+      "comando": "traccia_seleziona",
+      "argomenti": {
+        "traccia": 3
+      }
+    },
+    {
+      "tipo": "cc",
+      "numero": 50,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 3,
+        "volume": "$valore"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 3,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 4,
+        "muto": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 11,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 4,
+        "solo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 19,
+      "comando": "traccia_seleziona",
+      "argomenti": {
+        "traccia": 4
+      }
+    },
+    {
+      "tipo": "cc",
+      "numero": 51,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 4,
+        "volume": "$valore"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 4,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 5,
+        "muto": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 12,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 5,
+        "solo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 20,
+      "comando": "traccia_seleziona",
+      "argomenti": {
+        "traccia": 5
+      }
+    },
+    {
+      "tipo": "cc",
+      "numero": 52,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 5,
+        "volume": "$valore"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 5,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 6,
+        "muto": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 13,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 6,
+        "solo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 21,
+      "comando": "traccia_seleziona",
+      "argomenti": {
+        "traccia": 6
+      }
+    },
+    {
+      "tipo": "cc",
+      "numero": 53,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 6,
+        "volume": "$valore"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 6,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 7,
+        "muto": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 14,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 7,
+        "solo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 22,
+      "comando": "traccia_seleziona",
+      "argomenti": {
+        "traccia": 7
+      }
+    },
+    {
+      "tipo": "cc",
+      "numero": 54,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 7,
+        "volume": "$valore"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 7,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 8,
+        "muto": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 15,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 8,
+        "solo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 23,
+      "comando": "traccia_seleziona",
+      "argomenti": {
+        "traccia": 8
+      }
+    },
+    {
+      "tipo": "cc",
+      "numero": 55,
+      "comando": "mix_imposta",
+      "argomenti": {
+        "traccia": 8,
+        "volume": "$valore"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 112,
+      "comando": "trasporto",
+      "argomenti": {
+        "azione": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 113,
+      "comando": "trasporto",
+      "argomenti": {
+        "azione": "inizio"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 114,
+      "comando": "registra",
+      "argomenti": {
+        "azione": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 115,
+      "comando": "metronomo",
+      "argomenti": {
+        "attivo": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 116,
+      "comando": "preroll",
+      "argomenti": {
+        "durata": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 24,
+      "comando": "traccia_arm",
+      "argomenti": {
+        "traccia": 1,
+        "armata": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 25,
+      "comando": "traccia_arm",
+      "argomenti": {
+        "traccia": 2,
+        "armata": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 26,
+      "comando": "traccia_arm",
+      "argomenti": {
+        "traccia": 3,
+        "armata": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 27,
+      "comando": "traccia_arm",
+      "argomenti": {
+        "traccia": 4,
+        "armata": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 28,
+      "comando": "traccia_arm",
+      "argomenti": {
+        "traccia": 5,
+        "armata": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 29,
+      "comando": "traccia_arm",
+      "argomenti": {
+        "traccia": 6,
+        "armata": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 30,
+      "comando": "traccia_arm",
+      "argomenti": {
+        "traccia": 7,
+        "armata": "alterna"
+      }
+    },
+    {
+      "tipo": "nota",
+      "numero": 31,
+      "comando": "traccia_arm",
+      "argomenti": {
+        "traccia": 8,
+        "armata": "alterna"
+      }
+    }
+  ],
+  "ritorno": [
+    {
+      "quando": "/tracce/0/muto",
+      "tipo": "nota",
+      "numero": 0,
+      "canale": 7,
+      "acceso": 5,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/0/solo",
+      "tipo": "nota",
+      "numero": 8,
+      "canale": 7,
+      "acceso": 13,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/1/muto",
+      "tipo": "nota",
+      "numero": 1,
+      "canale": 7,
+      "acceso": 5,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/1/solo",
+      "tipo": "nota",
+      "numero": 9,
+      "canale": 7,
+      "acceso": 13,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/2/muto",
+      "tipo": "nota",
+      "numero": 2,
+      "canale": 7,
+      "acceso": 5,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/2/solo",
+      "tipo": "nota",
+      "numero": 10,
+      "canale": 7,
+      "acceso": 13,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/3/muto",
+      "tipo": "nota",
+      "numero": 3,
+      "canale": 7,
+      "acceso": 5,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/3/solo",
+      "tipo": "nota",
+      "numero": 11,
+      "canale": 7,
+      "acceso": 13,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/4/muto",
+      "tipo": "nota",
+      "numero": 4,
+      "canale": 7,
+      "acceso": 5,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/4/solo",
+      "tipo": "nota",
+      "numero": 12,
+      "canale": 7,
+      "acceso": 13,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/5/muto",
+      "tipo": "nota",
+      "numero": 5,
+      "canale": 7,
+      "acceso": 5,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/5/solo",
+      "tipo": "nota",
+      "numero": 13,
+      "canale": 7,
+      "acceso": 13,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/6/muto",
+      "tipo": "nota",
+      "numero": 6,
+      "canale": 7,
+      "acceso": 5,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/6/solo",
+      "tipo": "nota",
+      "numero": 14,
+      "canale": 7,
+      "acceso": 13,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/7/muto",
+      "tipo": "nota",
+      "numero": 7,
+      "canale": 7,
+      "acceso": 5,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/7/solo",
+      "tipo": "nota",
+      "numero": 15,
+      "canale": 7,
+      "acceso": 13,
+      "spento": 0
+    },
+    {
+      "quando": "/trasporto/in_riproduzione",
+      "tipo": "nota",
+      "numero": 112,
+      "acceso": 1,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/0/selezionata",
+      "tipo": "nota",
+      "numero": 16,
+      "canale": 7,
+      "acceso": 21,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/1/selezionata",
+      "tipo": "nota",
+      "numero": 17,
+      "canale": 7,
+      "acceso": 21,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/2/selezionata",
+      "tipo": "nota",
+      "numero": 18,
+      "canale": 7,
+      "acceso": 21,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/3/selezionata",
+      "tipo": "nota",
+      "numero": 19,
+      "canale": 7,
+      "acceso": 21,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/4/selezionata",
+      "tipo": "nota",
+      "numero": 20,
+      "canale": 7,
+      "acceso": 21,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/5/selezionata",
+      "tipo": "nota",
+      "numero": 21,
+      "canale": 7,
+      "acceso": 21,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/6/selezionata",
+      "tipo": "nota",
+      "numero": 22,
+      "canale": 7,
+      "acceso": 21,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/7/selezionata",
+      "tipo": "nota",
+      "numero": 23,
+      "canale": 7,
+      "acceso": 21,
+      "spento": 0
+    },
+    {
+      "quando": "/trasporto/in_registrazione",
+      "tipo": "nota",
+      "numero": 114,
+      "acceso": 1,
+      "spento": 0
+    },
+    {
+      "quando": "/metronomo/attivo",
+      "tipo": "nota",
+      "numero": 115,
+      "acceso": 1,
+      "spento": 0
+    },
+    {
+      "quando": "/metronomo/preroll_attivo",
+      "tipo": "nota",
+      "numero": 116,
+      "acceso": 1,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/0/armata",
+      "tipo": "nota",
+      "numero": 24,
+      "canale": 7,
+      "acceso": 57,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/1/armata",
+      "tipo": "nota",
+      "numero": 25,
+      "canale": 7,
+      "acceso": 57,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/2/armata",
+      "tipo": "nota",
+      "numero": 26,
+      "canale": 7,
+      "acceso": 57,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/3/armata",
+      "tipo": "nota",
+      "numero": 27,
+      "canale": 7,
+      "acceso": 57,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/4/armata",
+      "tipo": "nota",
+      "numero": 28,
+      "canale": 7,
+      "acceso": 57,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/5/armata",
+      "tipo": "nota",
+      "numero": 29,
+      "canale": 7,
+      "acceso": 57,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/6/armata",
+      "tipo": "nota",
+      "numero": 30,
+      "canale": 7,
+      "acceso": 57,
+      "spento": 0
+    },
+    {
+      "quando": "/tracce/7/armata",
+      "tipo": "nota",
+      "numero": 31,
+      "canale": 7,
+      "acceso": 57,
+      "spento": 0
+    }
+  ]
+}

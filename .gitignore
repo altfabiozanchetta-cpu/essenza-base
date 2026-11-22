@@ -1,0 +1,6 @@
+build/
+.vs/
+*.user
+installer/stage/
+installer/uscita/
+__pycache__/

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "essenza": {
+      "command": "C:\\Program Files\\Essenza Base\\essenza-mcp.exe",
+      "args": []
+    }
+  }
+}
