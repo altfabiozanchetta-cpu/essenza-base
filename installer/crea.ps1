@@ -40,7 +40,7 @@ Get-ChildItem (Join-Path $build 'plugins') -Recurse -Directory -Filter *.vst3 |
     Where-Object { $_.FullName -match '\\Release\\VST3\\' } |
     ForEach-Object { Copy-Item -Recurse $_.FullName "$stage\VST3\" }
 $plugin = (Get-ChildItem "$stage\VST3" -Directory).Count
-if ($plugin -ne 8) { throw "Attesi 8 plugin, trovati $plugin" }
+if ($plugin -ne 9) { throw "Attesi 9 plugin, trovati $plugin" }
 
 # La skill anche in ZIP, pronta da caricare in Claude Desktop.
 Compress-Archive -Path "$stage\ai\skill\essenza-base" -DestinationPath "$stage\ai\skill\essenza-base.zip" -Force

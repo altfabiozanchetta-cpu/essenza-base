@@ -652,6 +652,136 @@ void registraComandiPlugin (Registro& r, Sessione& s, ScansionePlugin& scansione
         }
     });
 
+    // Essenza Campionatore è un'altra DLL: il file da caricare gli arriva in Documenti\Essenza\Campionatore\richiesta-<casella>.json,
+    // dove la casella è il suo parametro «Casella» (lo sceglie il plugin, come il «Log» del Monitor MIDI). Lo legge un suo timer.
+    r.aggiungi ({
+        "campionatore_carica",
+        "Mette un suono in Essenza Campionatore, che lo suona dal MIDI: sulla nota di riferimento com'è, le altre note più acute "
+        "o più gravi come un nastro (più acuto vuol dire anche più corto). La sorgente è una clip audio ('clip_traccia' e 'clip': "
+        "solo la parte che si sente) oppure un file ('file', con 'inizio_s' e 'durata_s' facoltativi). 'traccia' è dove sta o va "
+        "il campionatore; senza, si crea una traccia nuova sotto quella della clip, con il campionatore sopra, e diventa la selezionata. "
+        "Il plugin carica entro mezzo secondo: il parametro «Campione» (plugin_parametri) dice cosa ha caricato o perché no.",
+        schema ({ { "traccia", "", "Traccia con il campionatore (numero da 1, nome o \"selezionata\"); senza, una traccia nuova", false, rifTracciaOPlugin },
+                  { "clip_traccia", "", "Traccia della clip da campionare (numero da 1, nome o \"selezionata\")", false, rifTracciaOPlugin },
+                  { "clip", "", "Numero sulla traccia (da 1) o nome della clip", false, rifTracciaOPlugin },
+                  { "file", "string", "Percorso assoluto di un file audio, al posto della clip" },
+                  { "inizio_s", "number", "Con 'file': da dove, in secondi dall'inizio del file", false, { { "minimum", 0 } } },
+                  { "durata_s", "number", "Con 'file': quanto, in secondi (senza: fino alla fine)", false, { { "exclusiveMinimum", 0 } } } }),
+        false,
+        [&r, &s] (const json& a)
+        {
+            const juce::String nomeCampionatore ("Essenza Campionatore");
+
+            // La sorgente.
+            juce::File file;
+            double inizio = 0.0, durata = 0.0;
+            juce::String nomeSuono;
+            te::AudioTrack* tracciaClip = nullptr;
+
+            if (a.contains ("file"))
+            {
+                file = percorso (a, "file");
+                inizio = a.value ("inizio_s", 0.0);
+                durata = a.value ("durata_s", 0.0);
+                nomeSuono = file.getFileNameWithoutExtension();
+            }
+            else if (a.contains ("clip_traccia") && a.contains ("clip"))
+            {
+                tracciaClip = &trovaTraccia (s, a["clip_traccia"]);
+                auto& clip = trovaClip (*tracciaClip, a["clip"]);
+                auto* audio = dynamic_cast<te::AudioClipBase*> (&clip);
+                if (audio == nullptr)
+                    throw ErroreComando ("la clip '" + utf8 (clip.getName()) + "' non è audio: il campionatore suona solo audio");
+
+                // Come in infoTracce: lo scarto è già nel tempo del file, la durata va moltiplicata per la velocità.
+                auto velocita = audio->getSpeedRatio() > 0.0 ? audio->getSpeedRatio() : 1.0;
+                auto pos = clip.getPosition();
+                file = audio->getAudioFile().getFile();
+                inizio = pos.getOffset().inSeconds();
+                durata = pos.getLength().inSeconds() * velocita;
+                nomeSuono = clip.getName();
+            }
+            else
+                throw ErroreComando ("serve una clip ('clip_traccia' e 'clip') oppure un 'file'");
+
+            if (! file.existsAsFile())
+                throw ErroreComando ("il file non c'è: " + utf8 (file.getFullPathName()));
+
+            // La traccia del campionatore: quella data, o una nuova sotto la clip.
+            te::AudioTrack* traccia = nullptr;
+            bool nuova = false;
+            if (a.contains ("traccia"))
+                traccia = &trovaTraccia (s, a["traccia"]);
+            else
+            {
+                auto& edit = s.edit();
+                auto t = tracciaClip != nullptr ? edit.insertNewAudioTrack (te::TrackInsertPoint (nullptr, tracciaClip), nullptr)
+                                                : edit.insertNewAudioTrack (te::TrackInsertPoint::getEndOfTracks (edit), nullptr);
+                if (t == nullptr)
+                    throw ErroreComando ("impossibile creare la traccia");
+                t->setName (nomeSuono.toUpperCase() + " CAMP");
+                traccia = t.get();
+                nuova = true;
+            }
+            auto numero = te::getAudioTracks (s.edit()).indexOf (traccia) + 1;
+
+            auto trova = [&] () -> te::ExternalPlugin*
+            {
+                for (auto* p : traccia->pluginList)
+                    if (auto* e = dynamic_cast<te::ExternalPlugin*> (p); e != nullptr && e->getName().containsIgnoreCase (nomeCampionatore))
+                        return e;
+                return nullptr;
+            };
+            auto* campionatore = trova();
+            if (campionatore == nullptr)
+            {
+                r.trova ("plugin_inserisci")->esegui ({ { "traccia", numero }, { "plugin", utf8 (nomeCampionatore) } });
+                campionatore = trova();
+            }
+            if (campionatore == nullptr || campionatore->getAudioPluginInstance() == nullptr)
+                throw ErroreComando ("Essenza Campionatore non si carica su '" + utf8 (traccia->getName()) + "'");
+
+            int casella = 0;
+            for (auto* parametro : campionatore->getAudioPluginInstance()->getParameters())
+                if (parametro->getName (32) == "Casella")
+                    casella = parametro->getCurrentValueAsText().getIntValue();
+            if (casella < 2)
+                throw ErroreComando ("il campionatore di '" + utf8 (traccia->getName()) + "' non dice la sua casella: ricompila Essenza Campionatore");
+
+            auto cartella = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile ("Essenza").getChildFile ("Campionatore");
+            cartella.createDirectory();
+            json richiesta = { { "file", utf8 (file.getFullPathName()) }, { "inizio", inizio }, { "durata", durata } };
+            if (! cartella.getChildFile ("richiesta-" + juce::String (casella) + ".json").replaceWithText (daUtf8 (richiesta.dump())))
+                throw ErroreComando ("non riesco a scrivere in " + utf8 (cartella.getFullPathName()));
+
+            // Cambiando «Campione» il plugin legge subito la richiesta (altrimenti ci pensa il suo timer), e il testo del
+            // parametro dice com'è andata.
+            json caricato = "in arrivo: il campionatore lo legge entro mezzo secondo";
+            for (auto* parametro : campionatore->getAudioPluginInstance()->getParameters())
+                if (parametro->getName (32) == "Campione")
+                {
+                    parametro->setValueNotifyingHost (parametro->getValue() < 0.5f ? 0.9f : 0.1f);
+                    auto testo = parametro->getCurrentValueAsText();
+                    if (testo.contains ("non caricato"))
+                        throw ErroreComando ("il campionatore non ha caricato il suono: " + utf8 (testo));
+                    if (! cartella.getChildFile ("richiesta-" + juce::String (casella) + ".json").existsAsFile())
+                        caricato = utf8 (testo);
+                }
+
+            if (nuova)
+                r.trova ("traccia_seleziona")->esegui ({ { "traccia", numero } });
+
+            return json {
+                { "caricato", caricato },
+                { "traccia", { { "numero", numero }, { "nome", utf8 (traccia->getName()) }, { "nuova", nuova } } },
+                { "file", utf8 (file.getFullPathName()) },
+                { "inizio_s", sec (inizio) },
+                { "durata_s", durata > 0.0 ? json (sec (durata)) : json ("fino alla fine") },
+                { "nota", "suona com'è sul parametro Nota del campionatore (di norma C4 = 60), che si cambia con plugin_imposta" }
+            };
+        }
+    });
+
     r.aggiungi ({
         "plugin_rimuovi",
         "Toglie un plugin da una traccia o dal master.",

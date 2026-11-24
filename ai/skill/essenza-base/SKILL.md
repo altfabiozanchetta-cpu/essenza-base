@@ -52,6 +52,9 @@ del server `essenza` con la sua descrizione: leggi quella per i parametri. Quest
     descritto a parole parti dal preset più vicino e ritocca con `plugin_imposta` in testo
   - **Essenza Batteria** (Analogica, Corta, Profonda, Leggera, Grintosa), note GM: cassa 36, rullante 38, battimani 39,
     charleston chiuso 42 e aperto 46, tom basso 45, tom alto 50, piatto 49
+  - **Essenza Campionatore** (Base, Colpo, Frase, Tastiera, Pad): suona un suono dalla tastiera, sulla `Nota` (C4) com'è e
+    sulle altre più acuto o più grave come un nastro. `campionatore_carica` con una clip audio (`clip_traccia`, `clip`) o un
+    `file`; senza `traccia` crea una traccia nuova sotto la clip e la seleziona. Inizio, Fine, Loop, Intero, ADSR con `plugin_imposta`
   - **Essenza Monitor MIDI** — mostra il MIDI in arrivo; `midi_log` lo legge
 - Un ritmo o una parte: `midi_clip_crea` e `midi_note_scrivi` (note come numeri MIDI, `inizio` e `durata` in battiti dall'inizio
   della clip; velocità diverse sul charleston per farlo respirare), poi il loop con `trasporto`.

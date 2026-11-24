@@ -180,6 +180,21 @@ Analog Lab cambia il suo stato dopo il caricamento: il flag di modifica torna su
   parametri emulati da JUCE e il SysEx come evento dati (non provati: le clip di Essenza non hanno CC, e loopMIDI ha una mappa e non arriva
   alla traccia); clock e start/stop il formato non li porta. Il motore toglie le note ripetute e aggiunge «tutte le note spente» quando il trasporto salta: il monitor mostra ciò che
   arriva davvero al plugin.
+- `plugins/campionatore` (Essenza Campionatore, eccezione alla chiusura chiesta da Fabio il 23/11): un file audio suonato dal MIDI, 24 voci.
+  Sulla `Nota` (C4 di norma) esce com'è, le altre lo ricampionano come un nastro (Hermite a 4 punti, niente time-stretch); inizio e fine
+  (frazioni della parte caricata, trascinabili sulla forma d'onda), Loop (da inizio a fine finché il tasto è giù, anche nel rilascio), Intero
+  (fino alla fine anche lasciando il tasto), ADSR come il synth, velocità, pedale, pitch bend ±2. 3 ms di dissolvenza prima della fine.
+  I preset sono il modo di suonare: non toccano campione, nota, accordatura, inizio e fine. Il campione è in memoria (al massimo 10 minuti);
+  lo stato ricorda file, `inizioFile` e `durataFile` e lo rilegge riaprendo il progetto; se il file manca la finestra dice «manca».
+  Si carica con «Apri...», trascinando un file sulla finestra, o da Essenza con `campionatore_carica` (clip audio o file; senza `traccia`
+  crea «<NOME> CAMP» sotto la clip, con il plugin, e la seleziona), che nell'interfaccia è il clic destro sulla clip «Manda al campionatore».
+  Come per il Monitor, il canale è un file: Essenza scrive `Documenti\Essenza\Campionatore\richiesta-<casella>.json` (`file`, `inizio`, `durata`
+  in secondi; `togli`), dove la casella è il parametro «Casella» scelto dal plugin. Poi cambia il parametro «Campione»: il plugin legge
+  la richiesta nella stessa chiamata (sul message thread) e il testo di «Campione» dice cosa ha caricato o «non caricato: motivo», che il comando
+  riporta. Se no la legge il suo timer (10 Hz). «Casella» e «Campione» non sono automatizzabili, quindi `plugin_parametri` non li mostra.
+  Un cambio di campione ferma le voci (il thread audio lo vede con uno SpinLock tentato: se è occupato, un blocco di silenzio).
+  Misurato con un render: La 440 su C4, C5, D4, A3 entro 0,1 Hz anche da un file a 44,1 kHz, rilascio, Intero, Loop, la parte di una clip
+  accorciata e la riapertura del progetto. Finestra vista con `PrintWindow`; il suono a mano e il menu della clip li prova Fabio.
 - Tracktion aggiunge ai plugin esterni i parametri «Dry Level» e «Wet Level» (1 e 2 in `plugin_parametri`): i nostri partono dal 3.
 - Il render del motore esce 2 campioni in ritardo anche senza plugin: nei confronti campione per campione va tolto.
 - Prova senza mani: un WAV di prova, il plugin sulla traccia, volume della traccia a -60 (il plugin sta prima del fader), `plugin_finestra` e `PrintWindow`

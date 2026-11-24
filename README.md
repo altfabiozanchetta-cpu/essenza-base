@@ -11,8 +11,8 @@ Nasce da Essenza, la DAW personale di Fabio, ed è la sua versione da condivider
 
 - **Tracce audio e MIDI**: registrazione, loop, metronomo, pre-roll, annulla e ripeti.
 - **Mixer** con volume, pan, mute, solo, bus ed effetti in mandata.
-- **Otto plugin Essenza** (VST3), usabili anche in altre DAW:
-  EQ, Compressore, Limiter, Riverbero, Spettro, Synth, Batteria, Monitor MIDI.
+- **Nove plugin Essenza** (VST3), usabili anche in altre DAW:
+  EQ, Compressore, Limiter, Riverbero, Spettro, Synth, Batteria, Campionatore, Monitor MIDI.
 - **Tastiera a schermo** per suonare qualche nota anche senza una tastiera MIDI.
 - **Plugin VST3 di terzi**: quelli che hai già installato.
 - **Esportazione** in WAV, FLAC e MP3, con misura del volume (loudness) per lo streaming.

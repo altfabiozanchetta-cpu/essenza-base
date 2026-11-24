@@ -41,7 +41,7 @@ cd essenza-base
 
 La prima volta ci vogliono 10-20 minuti (il motore e JUCE sono grandi), poi pochi secondi per i cambi.
 `build.ps1` trova da solo il compilatore di Visual Studio, compila Essenza, il ponte `essenza-mcp.exe` e gli
-otto plugin, e copia i `.vst3` in `Documenti\Essenza\VST3`, dove Essenza li cerca oltre alle cartelle di sistema.
+nove plugin, e copia i `.vst3` in `Documenti\Essenza\VST3`, dove Essenza li cerca oltre alle cartelle di sistema.
 
 Prima di ricompilare chiudi Essenza: con l'exe aperto il linker non può sovrascriverlo.
 
@@ -67,7 +67,7 @@ src/
   mcp/ServerMcp.*       il server MCP (Streamable HTTP su 127.0.0.1:7777)
   ponte/Ponte.cpp       essenza-mcp.exe, il ponte stdio per Claude Desktop
   plugin/               scansione dei VST3 e finestre dei plugin
-plugins/                gli otto plugin Essenza (JUCE, VST3) e le parti comuni
+plugins/                gli nove plugin Essenza (JUCE, VST3) e le parti comuni
 mappe/, modelli/        esempi copiati in Documenti\Essenza al primo avvio
 ai/                     configurazione di Claude Desktop e skill
 installer/              script di Inno Setup

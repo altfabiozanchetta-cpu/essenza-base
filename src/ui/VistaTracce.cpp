@@ -811,6 +811,29 @@ void VistaTracce::menuClip (te::Clip& c, int riga)
     juce::PopupMenu m;
     m.addItem ("Taglia al cursore", [this, traccia, numero] { contesto.esegui ("clip_taglia", { { "traccia", traccia }, { "clip", numero } }); });
     m.addItem ("Elimina clip", [this, traccia, numero] { contesto.esegui ("clip_rimuovi", { { "traccia", traccia }, { "clip", numero } }); });
+
+    // Una clip audio va a un campionatore: su una traccia nuova o su una che ne ha già uno.
+    if (dynamic_cast<te::AudioClipBase*> (&c) != nullptr)
+    {
+        juce::PopupMenu campionatori;
+        campionatori.addItem ("Traccia nuova", [this, traccia, numero] {
+            contesto.esegui ("campionatore_carica", { { "clip_traccia", traccia }, { "clip", numero } });
+        });
+
+        auto tracce = te::getAudioTracks (contesto.sessione.edit());
+        for (int i = 0; i < tracce.size(); ++i)
+            for (auto* p : tracce[i]->pluginList)
+                if (p->getName().containsIgnoreCase ("Essenza Campionatore"))
+                {
+                    campionatori.addItem (juce::String (i + 1) + "  " + tracce[i]->getName(), [this, traccia, numero, i] {
+                        contesto.esegui ("campionatore_carica", { { "clip_traccia", traccia }, { "clip", numero }, { "traccia", i + 1 } });
+                    });
+                    break;
+                }
+
+        m.addSeparator();
+        m.addSubMenu ("Manda al campionatore", campionatori);
+    }
     m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (this).withMousePosition());
 }
 

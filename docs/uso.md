@@ -167,10 +167,39 @@ Tutti hanno dei **preset di fabbrica** (menu in alto nella loro finestra) e puoi
 | **Essenza Spettro** | Non cambia il suono: mostra le frequenze e due VU | Essenza, Curva morbida, Specchio stereo, Mastering |
 | **Essenza Synth** | Sintetizzatore a due oscillatori | Base, Basso caldo, Basso corto, Pad lento, Archi, Lead, Pizzicato, Organetto, Campana |
 | **Essenza Batteria** | Otto pezzi sintetizzati sulle note GM (cassa 36, rullante 38, charleston 42/46...) | Analogica, Corta, Profonda, Leggera, Grintosa |
+| **Essenza Campionatore** | Suona un file audio o una clip dalla tastiera, più acuto o più grave | Base, Colpo, Frase, Tastiera, Pad |
 | **Essenza Monitor MIDI** | Mostra le note che arrivano alla traccia. Va prima dello strumento | — |
 
 Sul pad della Batteria un clic suona il pezzo; nell'EQ i punti della curva si trascinano, la rotella cambia
 la larghezza (Q), il doppio clic riporta il guadagno a zero.
+
+### Il campionatore
+
+Essenza Campionatore prende un suono (una clip del progetto o un file audio) e lo fa suonare dalla tastiera.
+Sulla **nota di riferimento** (di norma **C4**, il Do centrale) il suono esce com'è; le note sopra lo alzano,
+quelle sotto lo abbassano. Come un nastro: più acuto vuol dire anche **più corto**, più grave più lungo.
+
+Per caricare un suono:
+
+1. **Da una clip**: clic destro sulla clip audio → **Manda al campionatore** → **Traccia nuova**. Essenza crea
+   sotto la clip una traccia «NOME CAMP» con il campionatore sopra e la seleziona: suona subito dalla tastiera
+   (anche quella a schermo). Se una traccia ha già un campionatore, compare nello stesso menu e puoi mandare lì il suono.
+   Va solo la parte della clip che si sente: se l'hai accorciata, il campionatore prende solo quel pezzo.
+2. **Da un file**: nella finestra del campionatore **Apri...**, oppure trascina il file (WAV, AIFF, FLAC, Ogg) sulla finestra.
+
+Nella finestra:
+
+- La **forma d'onda** mostra il suono. I due bordi chiari sono **inizio** e **fine**: si trascinano col mouse.
+  Un clic altrove sulla forma d'onda suona la nota di riferimento finché tieni premuto.
+- **Nota** è la nota che suona il campione così com'è; **Accordatura** lo sposta in semitoni (con i centesimi).
+- **Attacco, Decadimento, Sostegno, Rilascio**: come il suono entra, cala e si spegne lasciando il tasto.
+- **Velocità**: quanto conta la forza con cui suoni (0 % = sempre pieno).
+- **Loop**: ripete da inizio a fine finché tieni il tasto (per suoni lunghi, tipo pad).
+- **Intero**: suona fino alla fine anche se lasci subito il tasto (per colpi e frasi).
+
+I preset cambiano il **modo di suonare** (Colpo, Frase, Tastiera, Pad), non il suono caricato.
+Il progetto ricorda **dove sta il file**: se lo sposti o lo cancelli, la finestra dice «manca».
+I file delle clip stanno già accanto al progetto, quindi di norma non è un problema.
 
 ## Il Mixer
 

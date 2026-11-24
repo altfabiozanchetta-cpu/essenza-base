@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Essenza VERSION 1.0.0 LANGUAGES C CXX)
+project(Essenza VERSION 1.1.0 LANGUAGES C CXX)
 
 # Runtime statico: l'eseguibile non dipende dalle DLL di Visual C++
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
@@ -17,6 +17,7 @@ add_subdirectory(plugins/limiter)
 add_subdirectory(plugins/synth)
 add_subdirectory(plugins/batteria)
 add_subdirectory(plugins/monitor)
+add_subdirectory(plugins/campionatore)
 
 juce_add_gui_app(Essenza
     PRODUCT_NAME "Essenza"

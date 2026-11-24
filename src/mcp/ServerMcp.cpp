@@ -21,7 +21,8 @@ namespace
         "di modificarlo. Le modifiche non vengono salvate finché non chiami 'progetto_salva'. Per i plugin: "
         "'plugin_elenca' (con 'tutti': true per l'elenco completo) per trovare il nome, 'plugin_inserisci' per caricarlo, 'plugin_parametri' e 'plugin_imposta' "
         "per leggere e cambiare i parametri (valori da 0 a 1, oppure un testo come \"-3 dB\" o \"250 Hz\"). I plugin Essenza (EQ, Compressore, "
-        "Limiter, Riverbero, Spettro, Synth, Batteria, Monitor MIDI) sono sempre presenti e hanno preset ('plugin_preset'). "
+        "Limiter, Riverbero, Spettro, Synth, Batteria, Campionatore, Monitor MIDI) sono sempre presenti e hanno preset ('plugin_preset'). "
+        "Per suonare una clip audio dalla tastiera: 'campionatore_carica'. "
         "Per un brano fatto con Suno: 'progetto_da_cartella' con la cartella degli stem crea il progetto. Per controllare il volume: 'analizza'. "
         "Prima di cancellare tracce o clip, o di sovrascrivere un file, chiedi conferma all'utente.";
 

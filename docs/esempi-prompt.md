@@ -107,6 +107,18 @@ Batteria), progetto salvato in Documenti\Essenza\Progetti con la data nel nome.*
 
 > Scrivi una linea di basso in La minore che segua la batteria, sulla traccia Basso con Essenza Synth preset Basso caldo.
 
+> Prendi la clip della voce sulla traccia 3 e mettila in un campionatore, così la suono dalla tastiera.
+
+*`campionatore_carica` con la clip: crea una traccia nuova con Essenza Campionatore e la seleziona.*
+
+> Nel campionatore fai partire il suono da metà e mettilo in loop, con un attacco lento.
+
+*`plugin_imposta` su Inizio, Loop e Attacco (anche in testo: "50 %", "800 ms").*
+
+> Metti nel campionatore il file C:\Suoni\campana.wav sulla traccia 5 e fallo suonare sul La3.
+
+*`campionatore_carica` con `file`, poi `plugin_imposta` sul parametro Nota con "A3".*
+
 > Quantizza la clip che ho appena registrato ai sedicesimi.
 
 *`midi_quantizza`.*

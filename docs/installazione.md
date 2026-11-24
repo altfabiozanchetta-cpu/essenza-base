@@ -4,7 +4,7 @@ Tempo: dieci minuti. Serve Windows 10 o 11 a 64 bit.
 
 ## 1. Scaricare e avviare l'installer
 
-1. Scarica `EssenzaBase-Setup-1.0.0.exe`.
+1. Scarica l'ultima versione di `EssenzaBase-Setup-<versione>.exe` dalla pagina [Releases](https://github.com/altfabiozanchetta-cpu/essenza-base/releases).
 2. Fai doppio clic sul file.
 3. Windows può mostrare la finestra blu **«Windows ha protetto il PC»**. Appare perché il programma
    non ha una firma digitale a pagamento, non perché sia pericoloso. Clicca **Ulteriori informazioni**
@@ -23,7 +23,7 @@ Tempo: dieci minuti. Serve Windows 10 o 11 a 64 bit.
 | Cosa | Dove |
 |---|---|
 | Il programma (`Essenza.exe`) e il ponte per l'AI (`essenza-mcp.exe`) | `C:\Program Files\Essenza Base` |
-| Gli otto plugin Essenza (`.vst3`) | `C:\Program Files\Common Files\VST3` |
+| I nove plugin Essenza (`.vst3`) | `C:\Program Files\Common Files\VST3` |
 | Progetti, impostazioni, mappe MIDI, modelli, preset | `Documenti\Essenza` (creata al primo avvio) |
 
 Tutto ciò che crei sta in **Documenti\Essenza**: per fare un backup basta copiare quella cartella.
@@ -49,7 +49,7 @@ Essenza deve leggere i plugin VST3 installati sul PC prima di poterli usare.
 3. Aspetta: con pochi plugin basta un minuto, con tanti plugin di terzi anche dieci. Essenza resta usabile
    mentre cerca, e un plugin che si blocca non blocca Essenza.
 
-I plugin Essenza (EQ, Compressore, Limiter, Riverbero, Spettro, Synth, Batteria, Monitor MIDI)
+I plugin Essenza (EQ, Compressore, Limiter, Riverbero, Spettro, Synth, Batteria, Campionatore, Monitor MIDI)
 devono comparire tutti. Quelli di terzi compaiono solo se sono **VST3**: i vecchi VST2 (`.dll`) non sono supportati.
 
 ## 3. La scheda audio
@@ -92,7 +92,20 @@ Le superfici di controllo (pulsanti e manopole) si configurano con le **mappe** 
 `Documenti\Essenza\Mappe`: ce ne sono due di esempio (Akai APC mini mk2, M-Audio Oxygen Pro Mini).
 Se ne fa una nuova chiedendola all'AI, che sa farlo con il comando `mappa_imposta`.
 
-## 5. Disinstallare
+## 5. Aggiornare
+
+Quando esce una versione nuova:
+
+1. Chiudi Essenza.
+2. Scarica il nuovo `EssenzaBase-Setup-<versione>.exe` dalla pagina
+   [Releases](https://github.com/altfabiozanchetta-cpu/essenza-base/releases) e avvialo, come la prima volta.
+   Non serve disinstallare: l'installer sostituisce programma e plugin al loro posto.
+3. Progetti, impostazioni, mappe, modelli e preset in `Documenti\Essenza` restano come sono.
+4. Apri Essenza e, se la versione porta plugin nuovi, rifai **Cerca plugin** nella scheda Plugin.
+
+Le novità di ogni versione sono scritte nella pagina Releases.
+
+## 6. Disinstallare
 
 Impostazioni di Windows → App → Essenza Base → Disinstalla. La cartella `Documenti\Essenza` resta,
 con i tuoi progetti: cancellala a mano se non ti serve più.
