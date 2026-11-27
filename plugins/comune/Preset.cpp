@@ -5,6 +5,7 @@ namespace essenza
     namespace
     {
         constexpr int primoUtente = 101;   // gli id del menu: 1.. di fabbrica, 101.. tuoi
+        constexpr int idEsporta = 9001, idImporta = 9002;
         constexpr int passiAlSecondo = 10;
     }
 
@@ -64,6 +65,44 @@ namespace essenza
     bool Preset::elimina (const juce::String& nome)
     {
         return cartella().getChildFile (nome + ".xml").deleteFile();
+    }
+
+    bool Preset::esporta (const juce::File& file) const
+    {
+        auto xml = parametri.copyState().createXml();
+        return xml != nullptr && xml->writeTo (file);
+    }
+
+    juce::String Preset::importa (const juce::File& file)
+    {
+        auto xml = juce::XmlDocument::parse (file);
+        if (xml == nullptr || ! xml->hasTagName (parametri.state.getType().toString()))
+            return {};
+
+        // Il nome dal file, senza il «<plugin> - » che Esporta mette davanti.
+        auto nome = file.getFileNameWithoutExtension();
+        if (nome.startsWith (plugin + " - "))
+            nome = nome.substring (plugin.length() + 3);
+        nome = juce::File::createLegalFileName (nome.trim());
+        if (nome.isEmpty())
+            nome = "Importato";
+
+        if (! cartella().createDirectory())
+            return {};
+
+        auto destinazione = cartella().getChildFile (nome + ".xml");
+        for (int n = 2; destinazione.existsAsFile() && destinazione != file && ! destinazione.hasIdenticalContentTo (file); ++n)
+            destinazione = cartella().getChildFile (nome + " (" + juce::String (n) + ").xml");
+
+        nome = destinazione.getFileNameWithoutExtension();
+        if (! destinazione.existsAsFile())
+        {
+            xml->setAttribute ("preset", nome);
+            if (! xml->writeTo (destinazione))
+                return {};
+        }
+
+        return carica (nome) ? nome : juce::String();
     }
 
     //==============================================================================
@@ -129,6 +168,10 @@ namespace essenza
                 menu.addItem (tuoi[i], primoUtente + i);
         }
 
+        menu.addSeparator();
+        menu.addItem ("Esporta su file...", idEsporta);
+        menu.addItem ("Importa da file...", idImporta);
+
         // Prima i tuoi: un preset salvato con il nome di uno di fabbrica è il tuo.
         auto id = 0;
         if (auto i = tuoi.indexOf (mostrato); i >= 0)          id = primoUtente + i;
@@ -145,6 +188,15 @@ namespace essenza
         auto id = menu.getSelectedId();
         if (id <= 0)
             return;
+
+        // Le due voci di scambio non sono preset: il menu torna a mostrare quello in uso.
+        if (id == idEsporta || id == idImporta)
+        {
+            riempi();
+            if (id == idEsporta) esportaSuFile();
+            else                 importaDaFile();
+            return;
+        }
 
         if (id < primoUtente)
             applicaFabbrica (id - 1);
@@ -194,5 +246,55 @@ namespace essenza
         elimina.setButtonText ("Elimina");
         preset.elimina (menu.getText());
         riempi();
+    }
+
+    void BarraPreset::esportaSuFile()
+    {
+        // Sul Desktop, con il nome del plugin davanti: chi lo riceve capisce dove va.
+        auto nome = mostrato.isEmpty() ? juce::String ("Preset") : mostrato;
+        auto iniziale = juce::File::getSpecialLocation (juce::File::userDesktopDirectory)
+                            .getChildFile (juce::File::createLegalFileName (preset.nomePlugin() + " - " + nome) + ".xml");
+
+        scelta = std::make_unique<juce::FileChooser> ("Esporta il preset", iniziale, "*.xml");
+        juce::Component::SafePointer<BarraPreset> io (this);
+        scelta->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles
+                                 | juce::FileBrowserComponent::warnAboutOverwriting,
+                             [io] (const juce::FileChooser& fc)
+                             {
+                                 auto file = fc.getResult();
+                                 if (io == nullptr || file == juce::File())
+                                     return;
+                                 file = file.withFileExtension ("xml");
+                                 if (! io->preset.esporta (file))
+                                     io->avvisa ("Non sono riuscito a scrivere " + file.getFullPathName());
+                             });
+    }
+
+    void BarraPreset::importaDaFile()
+    {
+        scelta = std::make_unique<juce::FileChooser> ("Importa un preset",
+                                                      juce::File::getSpecialLocation (juce::File::userDesktopDirectory), "*.xml");
+        juce::Component::SafePointer<BarraPreset> io (this);
+        scelta->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+                             [io] (const juce::FileChooser& fc)
+                             {
+                                 auto file = fc.getResult();
+                                 if (io == nullptr || file == juce::File())
+                                     return;
+                                 if (io->preset.importa (file).isEmpty())
+                                     io->avvisa ("Il file "_u + file.getFileName() + " non è un preset di "_u + io->preset.nomePlugin() + ".");
+                                 io->riempi();
+                             });
+    }
+
+    void BarraPreset::avvisa (const juce::String& messaggio)
+    {
+        juce::AlertWindow::showAsync (juce::MessageBoxOptions()
+                                          .withIconType (juce::MessageBoxIconType::WarningIcon)
+                                          .withTitle (preset.nomePlugin())
+                                          .withMessage (messaggio)
+                                          .withButton ("OK")
+                                          .withAssociatedComponent (this),
+                                      nullptr);
     }
 }

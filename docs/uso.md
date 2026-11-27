@@ -173,6 +173,18 @@ Tutti hanno dei **preset di fabbrica** (menu in alto nella loro finestra) e puoi
 Sul pad della Batteria un clic suona il pezzo; nell'EQ i punti della curva si trascinano, la rotella cambia
 la larghezza (Q), il doppio clic riporta il guadagno a zero.
 
+### Scambiarsi i preset
+
+I tuoi preset si possono mandare a un amico. In fondo al menu dei preset di ogni plugin ci sono due voci:
+
+- **Esporta su file...** salva il suono che senti adesso in un file `.xml`. Di norma va sul Desktop, con il nome
+  del plugin davanti, per esempio «Essenza Synth - Calimba.xml», così chi lo riceve sa dove va.
+- **Importa da file...** apre un file ricevuto: il preset entra fra i **tuoi** e si carica subito. Se hai già un
+  preset con quel nome, il nuovo prende un « (2)» in fondo, così il tuo non si perde. Un file di un altro plugin
+  (un preset del Synth aperto nell'EQ, per esempio) viene rifiutato con un avviso.
+
+I preset sono file nella cartella `Documenti\Essenza\Preset\<nome del plugin>`: anche copiarli lì a mano funziona.
+
 ### Il campionatore
 
 Essenza Campionatore prende un suono (una clip del progetto o un file audio) e lo fa suonare dalla tastiera.

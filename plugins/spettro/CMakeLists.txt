@@ -25,7 +25,8 @@ target_compile_options(EssenzaSpettro PRIVATE /utf-8)
 target_sources(EssenzaSpettro PRIVATE
     Elaborazione.cpp
     Disegno.cpp
-    Vista.cpp)
+    Vista.cpp
+    ../comune/Preset.cpp)
 
 target_compile_definitions(EssenzaSpettro PUBLIC
     JUCE_WEB_BROWSER=0

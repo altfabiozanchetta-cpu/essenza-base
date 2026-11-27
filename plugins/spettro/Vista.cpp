@@ -5,10 +5,11 @@ using namespace spettro;
 namespace
 {
     constexpr int larghezzaFinestra = 900, altezzaFinestra = 540;
-    constexpr int primoUtente = 101;   // gli id del menu dei preset: 1.. di fabbrica, 101.. tuoi
 }
 
-Vista::Vista (Elaborazione& e) : AudioProcessorEditor (e), elab (e), spettro (e)
+Vista::Vista (Elaborazione& e)
+    : AudioProcessorEditor (e), elab (e), spettro (e),
+      barra (e.preset, Elaborazione::presetFabbrica(), [&e] (int i) { e.applicaFabbrica (i); })
 {
     setLookAndFeel (&stile);
 
@@ -32,23 +33,7 @@ Vista::Vista (Elaborazione& e) : AudioProcessorEditor (e), elab (e), spettro (e)
     addAndMakeVisible (gufo);
     aGufo = std::make_unique<Attacco::ButtonAttachment> (elab.parametri, id::gufo, gufo);
 
-    addAndMakeVisible (preset);
-    preset.setTextWhenNothingSelected ("Preset");
-    preset.onChange = [this] { sceltoPreset(); };
-
-    addChildComponent (nomeNuovo);
-    nomeNuovo.setFont (juce::FontOptions (13.0f));
-    nomeNuovo.setTextToShowWhenEmpty ("Nome del preset, Invio per salvare", colori::secondario);
-    nomeNuovo.onReturnKey = [this] { chiudiSalvataggio (true); };
-    nomeNuovo.onEscapeKey = [this] { chiudiSalvataggio (false); };
-    nomeNuovo.onFocusLost = [this] { chiudiSalvataggio (false); };
-
-    addAndMakeVisible (salva);
-    addAndMakeVisible (elimina);
-    salva.onClick = [this] { apriSalvataggio(); };
-    elimina.onClick = [this] { eliminaPreset(); };
-
-    riempiPreset();
+    addAndMakeVisible (barra);
 
     setSize (larghezzaFinestra, altezzaFinestra);
     ultimo = juce::Time::getMillisecondCounterHiRes();
@@ -88,105 +73,6 @@ void Vista::timerCallback()
     auto rif = elab.valore (id::riferimento);
     vuSinistro.aggiorna (Elaborazione::leggi (elab.efficace[0]), Elaborazione::leggi (elab.piccoCampione[0]), rif, secondi);
     vuDestro.aggiorna   (Elaborazione::leggi (elab.efficace[1]), Elaborazione::leggi (elab.piccoCampione[1]), rif, secondi);
-
-    // L'host può aver caricato uno stato o un programma.
-    if (elab.nomePreset() != presetMostrato && ! nomeNuovo.isVisible())
-        riempiPreset();
-
-    if (confermaElimina > 0.0f)
-    {
-        confermaElimina -= secondi;
-        if (confermaElimina <= 0.0f)
-            elimina.setButtonText ("Elimina");
-    }
-}
-
-//==============================================================================
-void Vista::riempiPreset()
-{
-    presetMostrato = elab.nomePreset();
-    preset.clear (juce::dontSendNotification);
-
-    auto fabbrica = Elaborazione::presetFabbrica();
-    preset.addSectionHeading ("Di fabbrica");
-    for (int i = 0; i < fabbrica.size(); ++i)
-        preset.addItem (fabbrica[i], 1 + i);
-
-    auto tuoi = elab.presetUtente();
-    if (! tuoi.isEmpty())
-    {
-        preset.addSeparator();
-        preset.addSectionHeading ("Tuoi");
-        for (int i = 0; i < tuoi.size(); ++i)
-            preset.addItem (tuoi[i], primoUtente + i);
-    }
-
-    // Prima i tuoi: un preset salvato con il nome di uno di fabbrica è il tuo.
-    auto id = 0;
-    if (auto i = tuoi.indexOf (presetMostrato); i >= 0)          id = primoUtente + i;
-    else if (auto f = fabbrica.indexOf (presetMostrato); f >= 0) id = 1 + f;
-
-    if (id > 0) preset.setSelectedId (id, juce::dontSendNotification);
-    else        preset.setText (presetMostrato, juce::dontSendNotification);
-
-    elimina.setEnabled (id >= primoUtente);
-}
-
-void Vista::sceltoPreset()
-{
-    auto id = preset.getSelectedId();
-    if (id <= 0)
-        return;
-
-    if (id < primoUtente)
-        elab.applicaFabbrica (id - 1);
-    else
-        elab.caricaUtente (preset.getText());
-
-    riempiPreset();
-}
-
-void Vista::apriSalvataggio()
-{
-    nomeNuovo.setBounds (preset.getBounds());
-    nomeNuovo.setText (presetMostrato, false);
-    preset.setVisible (false);
-    nomeNuovo.setVisible (true);
-    nomeNuovo.grabKeyboardFocus();
-    nomeNuovo.selectAll();
-}
-
-void Vista::chiudiSalvataggio (bool conferma)
-{
-    if (! nomeNuovo.isVisible())
-        return;
-
-    nomeNuovo.setVisible (false);   // prima di salvare: onFocusLost non deve ripassare di qui
-    preset.setVisible (true);
-
-    if (conferma)
-        elab.salvaUtente (nomeNuovo.getText());
-
-    riempiPreset();
-}
-
-void Vista::eliminaPreset()
-{
-    if (preset.getSelectedId() < primoUtente)
-        return;
-
-    // Il primo clic chiede conferma, il secondo (entro tre secondi) elimina.
-    if (confermaElimina <= 0.0f)
-    {
-        confermaElimina = 3.0f;
-        elimina.setButtonText ("Conferma");
-        return;
-    }
-
-    confermaElimina = 0.0f;
-    elimina.setButtonText ("Elimina");
-    elab.eliminaUtente (preset.getText());
-    riempiPreset();
 }
 
 //==============================================================================
@@ -214,12 +100,7 @@ void Vista::resized()
 
     // In alto: preset.
     auto testa = r.removeFromTop (50).withTrimmedTop (12).withTrimmedBottom (10);
-    elimina.setBounds (testa.removeFromRight (74));
-    testa.removeFromRight (6);
-    salva.setBounds (testa.removeFromRight (64));
-    testa.removeFromRight (6);
-    preset.setBounds (testa.removeFromRight (240));
-    nomeNuovo.setBounds (preset.getBounds());
+    barra.setBounds (testa.removeFromRight (390));
 
     r.removeFromBottom (14);
     auto basso = r.removeFromBottom (172);

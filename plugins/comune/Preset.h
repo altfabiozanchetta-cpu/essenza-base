@@ -17,6 +17,13 @@ namespace essenza
         bool salva (const juce::String& nome);
         bool elimina (const juce::String& nome);
 
+        // Per scambiarsi i preset: un file XML qualsiasi, fuori dalla cartella. Il file è lo stesso che sta nella
+        // cartella, quindi anche un preset copiato a mano funziona. Importa controlla che sia di questo plugin
+        // (il nome della radice dello stato), lo copia fra i tuoi (con «(2)» se il nome è già preso) e lo carica.
+        bool esporta (const juce::File& file) const;
+        juce::String importa (const juce::File& file);   // il nome con cui è entrato; vuoto se il file non va
+        const juce::String& nomePlugin() const           { return plugin; }
+
         juce::String nome() const;
         void impostaNome (const juce::String& nome);
 
@@ -29,6 +36,7 @@ namespace essenza
     };
 
     // In alto a destra: menu dei preset (di fabbrica e tuoi), Salva con il nome scritto lì, Elimina con conferma.
+    // In fondo al menu «Esporta su file...» e «Importa da file...», per scambiarli con gli altri.
     class BarraPreset : public juce::Component,
                         private juce::Timer
     {
@@ -44,8 +52,12 @@ namespace essenza
         void apriSalvataggio();
         void chiudiSalvataggio (bool conferma);
         void eliminaScelto();
+        void esportaSuFile();
+        void importaDaFile();
+        void avvisa (const juce::String& messaggio);
 
         Preset& preset;
+        std::unique_ptr<juce::FileChooser> scelta;
         juce::StringArray fabbrica;
         std::function<void (int)> applicaFabbrica;
 

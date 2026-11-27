@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Essenza VERSION 1.1.0 LANGUAGES C CXX)
+project(Essenza VERSION 1.2.0 LANGUAGES C CXX)
 
 # Runtime statico: l'eseguibile non dipende dalle DLL di Visual C++
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")

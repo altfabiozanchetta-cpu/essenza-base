@@ -137,7 +137,12 @@ Analog Lab cambia il suo stato dopo il caricamento: il flag di modifica torna su
   il thread audio scrive in atomici il massimo dall'ultima lettura e l'interfaccia li legge a 50 Hz. Un seno a fondo scala segna 0 dB; 0 VU = `riferimento` dBFS.
   Preset di fabbrica = programmi del plugin (`plugin_preset` li vede); quelli di Fabio sono XML in `Documenti\Essenza\Preset\Essenza Spettro`.
 - `plugins/comune`: colori, numeri all'italiana, `Stile` (manopole, menu, pulsanti), `Preset` e `BarraPreset` (di fabbrica + XML in
-  `Documenti\Essenza\Preset\<plugin>`). I sorgenti si aggiungono al `target_sources` di ogni plugin. Lo Spettro, nato prima, ha ancora le sue copie.
+  `Documenti\Essenza\Preset\<plugin>`). I sorgenti si aggiungono al `target_sources` di ogni plugin. Lo Spettro, nato prima, ha ancora il suo stile
+  ma dal 27/11 usa `Preset` e `BarraPreset` comuni.
+- Scambio dei preset (27/11, da Essenza): in fondo al menu dei preset «Esporta su file...» (lo stato attuale in un XML, di norma sul Desktop come
+  «<plugin> - <nome>.xml») e «Importa da file...». `Preset::importa` accetta solo un XML la cui radice è il tipo dello stato del plugin (`Synth`,
+  `EQ`, `Spettro`...: tutti diversi), toglie «<plugin> - » dal nome, aggiunge « (2)» se il nome è già preso da un file diverso, scrive `preset`
+  col nome nuovo e carica. Gli errori in un `AlertWindow`.
 - `plugins/eq` (Essenza EQ): sei biquad RBJ in doppia precisione, la 1 e la 6 scelgono Taglio (12 dB/ottava) / Scaffale / Campana, le altre sono
   campane; ingresso e uscita da -24 a +24 dB. Mono o stereo secondo il bus. Una banda spenta ha coefficienti neutri e continua a girare, così non scatta.
   La curva si disegna con gli stessi coefficienti dell'audio; i punti si trascinano, rotella = Q, doppio clic = guadagno a zero.

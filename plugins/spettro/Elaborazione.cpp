@@ -209,35 +209,10 @@ juce::StringArray Elaborazione::presetFabbrica()
     return nomi;
 }
 
-juce::File Elaborazione::cartellaPreset()
-{
-    return juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
-               .getChildFile ("Essenza").getChildFile ("Preset").getChildFile ("Essenza Spettro");
-}
-
-juce::StringArray Elaborazione::presetUtente() const
-{
-    juce::StringArray nomi;
-    for (auto& f : cartellaPreset().findChildFiles (juce::File::findFiles, false, "*.xml"))
-        nomi.add (f.getFileNameWithoutExtension());
-    nomi.sortNatural();
-    return nomi;
-}
-
 void Elaborazione::impostaParametro (const char* id, float valoreReale)
 {
     if (auto* p = parametri.getParameter (id))
         p->setValueNotifyingHost (p->convertTo0to1 (valoreReale));
-}
-
-void Elaborazione::impostaNome (const juce::String& nome)
-{
-    parametri.state.setProperty ("preset", nome, nullptr);
-}
-
-juce::String Elaborazione::nomePreset() const
-{
-    return parametri.state.getProperty ("preset").toString();
 }
 
 void Elaborazione::applicaFabbrica (int indice)
@@ -254,44 +229,7 @@ void Elaborazione::applicaFabbrica (int indice)
     impostaParametro (id::colori,      (float) p.colori);
     impostaParametro (id::riferimento, p.riferimento);
     impostaParametro (id::gufo,        p.gufo ? 1.0f : 0.0f);
-    impostaNome (p.nome);
-}
-
-bool Elaborazione::caricaUtente (const juce::String& nome)
-{
-    auto xml = juce::XmlDocument::parse (cartellaPreset().getChildFile (nome + ".xml"));
-    if (xml == nullptr)
-        return false;
-
-    // Parametro per parametro e avvisando l'host, che così sa del cambio.
-    auto stato = juce::ValueTree::fromXml (*xml);
-    for (auto figlio : stato)
-        if (figlio.hasProperty ("id") && figlio.hasProperty ("value"))
-            if (auto* p = parametri.getParameter (figlio["id"].toString()))
-                p->setValueNotifyingHost (p->convertTo0to1 ((float) figlio["value"]));
-
-    impostaNome (nome);
-    return true;
-}
-
-bool Elaborazione::salvaUtente (const juce::String& nome)
-{
-    auto pulito = juce::File::createLegalFileName (nome.trim());
-    if (pulito.isEmpty())
-        return false;
-
-    auto cartella = cartellaPreset();
-    if (! cartella.createDirectory())
-        return false;
-
-    impostaNome (pulito);
-    auto xml = parametri.copyState().createXml();
-    return xml != nullptr && xml->writeTo (cartella.getChildFile (pulito + ".xml"));
-}
-
-bool Elaborazione::eliminaUtente (const juce::String& nome)
-{
-    return cartellaPreset().getChildFile (nome + ".xml").deleteFile();
+    preset.impostaNome (p.nome);
 }
 
 //==============================================================================

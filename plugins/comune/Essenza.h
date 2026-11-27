@@ -1,6 +1,6 @@
 #pragma once
 
-// Le parti comuni ai plugin di Essenza (tranne Spettro, che è nato prima e ha le sue copie).
+// Le parti comuni ai plugin di Essenza. Spettro, nato prima, ha ancora il suo stile ma usa i preset comuni.
 
 #include <juce_audio_utils/juce_audio_utils.h>
 

@@ -1,12 +1,7 @@
 #pragma once
 
-#include <juce_audio_utils/juce_audio_utils.h>
-
-// Letterali non ASCII (i sorgenti sono UTF-8, compilati con /utf-8).
-inline juce::String operator""_u (const char* testo, size_t lunghezza)
-{
-    return juce::String::fromUTF8 (testo, (int) lunghezza);
-}
+// Il letterale _u e i preset vengono dalle parti comuni ai plugin.
+#include "../comune/Essenza.h"
 
 namespace spettro
 {

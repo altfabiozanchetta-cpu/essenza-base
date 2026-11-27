@@ -17,11 +17,6 @@ private:
     using Attacco = juce::AudioProcessorValueTreeState;
 
     void timerCallback() override;
-    void riempiPreset();
-    void sceltoPreset();
-    void apriSalvataggio();
-    void chiudiSalvataggio (bool salva);
-    void eliminaPreset();
 
     void manopola (juce::Slider&, const char* id, std::unique_ptr<Attacco::SliderAttachment>&);
     void menu (juce::ComboBox&, const juce::StringArray& scelte, const char* id, std::unique_ptr<Attacco::ComboBoxAttachment>&);
@@ -36,11 +31,7 @@ private:
     juce::ComboBox modo, canali, colori, dinamica, picco;
     juce::ToggleButton gufo { "Gufo" };
 
-    juce::ComboBox preset;
-    juce::TextEditor nomeNuovo;
-    juce::TextButton salva { "Salva" }, elimina { "Elimina" };
-    juce::String presetMostrato;
-    float confermaElimina = 0.0f;
+    essenza::BarraPreset barra;
 
     // Etichette disegnate in paint, sopra o sotto ogni controllo.
     juce::Array<std::pair<juce::Rectangle<int>, juce::String>> etichette;

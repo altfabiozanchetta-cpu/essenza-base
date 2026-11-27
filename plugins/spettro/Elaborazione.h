@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Parametri.h"
+#include "../comune/Preset.h"
 
 // Essenza Spettro: analizzatore a 16 bande e due VU. L'audio passa intatto, si misura soltanto.
 // Il thread audio scrive i livelli in atomici (il massimo dall'ultima lettura); l'interfaccia li legge e li azzera.
@@ -32,19 +33,14 @@ public:
     void getStateInformation (juce::MemoryBlock&) override;
     void setStateInformation (const void*, int) override;
 
-    // Preset: di fabbrica (nel codice) e tuoi (file XML in Documenti\Essenza\Preset\Essenza Spettro).
-    static juce::File cartellaPreset();
+    // Preset: di fabbrica (nel codice) e tuoi (file XML in Documenti\Essenza\Preset\Essenza Spettro, con essenza::Preset).
     static juce::StringArray presetFabbrica();
-    juce::StringArray presetUtente() const;
     void applicaFabbrica (int indice);
-    bool caricaUtente (const juce::String& nome);
-    bool salvaUtente (const juce::String& nome);
-    bool eliminaUtente (const juce::String& nome);
-    juce::String nomePreset() const;
 
     float valore (const char* id) const                 { return parametri.getRawParameterValue (id)->load(); }
 
     juce::AudioProcessorValueTreeState parametri;
+    essenza::Preset preset { parametri, "Essenza Spettro" };
 
     // Letture per l'interfaccia: livello efficace lineare, il più alto dall'ultima lettura.
     std::atomic<float> bande[2][spettro::numeroBande] {};
@@ -70,7 +66,6 @@ private:
         }
     };
 
-    void impostaNome (const juce::String& nome);
     void impostaParametro (const char* id, float valoreReale);
 
     Biquad filtri[2][spettro::numeroBande][2];   // due passa-banda in cascata per banda: fianchi a 12 dB/ottava

@@ -2,7 +2,7 @@
 ; che mette tutto quello che serve in installer\stage e passa la versione con /DVersione=...
 
 #ifndef Versione
-  #define Versione "1.1.0"
+  #define Versione "1.2.0"
 #endif
 
 [Setup]
